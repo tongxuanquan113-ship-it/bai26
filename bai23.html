@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trò chơi kiểm tra phản xạ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #f3f6fa;
+      color: #222a35;
+      text-align: center;
+    }
+    main { padding: 24px 16px 40px; }
+    h1 { color: #1c75d4; margin: 0 0 16px; }
+
+    /* Menu */
+    nav { background: #1c75d4; text-align: left; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0 16px;
+    }
+    nav a {
+      display: block;
+      padding: 14px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover,
+    nav a.active { background: #155ba6; }
+    nav a:focus-visible { outline: 3px solid #ffd166; outline-offset: -3px; }
+
+    /* Thông tin: điểm số + thời gian */
+    #thongtin {
+      width: 600px;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    #thongtin span span { color: #1c75d4; }
+
+    /* Khung giữ chỗ cho arena (để arena định vị tuyệt đối) */
+    #khung {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      margin: 0 auto 16px;
+    }
+
+    /* Khu vực chơi 600 x 400, định vị tuyệt đối */
+    #arena {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 600px;
+      height: 400px;
+      background: linear-gradient(135deg, #1b2a49, #2d4a7c);
+      border: 3px solid #1c75d4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* Mục tiêu hình tròn */
+    #target {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff9a8b, #e5383b);
+      border: 3px solid #fff;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Bảng kết quả khi hết giờ */
+    #ketqua {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 20, 40, 0.8);
+      color: #fff;
+    }
+    #ketqua h2 { margin: 0 0 8px; font-size: 1.8rem; }
+    #ketqua p { margin: 0; font-size: 1.3rem; }
+    #ketqua strong { color: #ffd166; font-size: 2.4rem; }
+
+    #btnStart {
+      font: inherit;
+      font-weight: 600;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 6px;
+      background: #1c75d4;
+      color: #fff;
+      cursor: pointer;
+    }
+    #btnStart:hover:not(:disabled) { background: #155ba6; }
+    #btnStart:disabled { background: #9db4d0; cursor: not-allowed; }
+    #btnStart:focus-visible,
+    #target:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="trangchu.html">Trang chủ</a></li>
+      <li><a href="bai23.html" class="active">Game click 1</a></li>
+      <li><a href="bai23a.html">Game click 2</a></li>
+      <li><a href="bai26.html">Game click 3</a></li>
+    </ul>
+  </nav>
+
+  <main>
+  <h1>Kiểm tra tốc độ phản xạ</h1>
+
+  <div id="thongtin">
+    <span>Điểm số: <span id="score">0</span></span>
+    <span>Thời gian: <span id="time">30</span> giây</span>
+  </div>
+
+  <div id="khung">
+    <div id="arena">
+      <div id="target" role="button" aria-label="Mục tiêu"></div>
+      <div id="ketqua">
+        <h2>Hết giờ!</h2>
+        <p>Tổng điểm của bạn: <strong id="finalScore">0</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <button id="btnStart">Bắt đầu trò chơi</button>
+  </main>
+
+  <script>
+    // ===== Cấu hình =====
+    var THOI_GIAN_CHOI = 30;     // tổng thời gian chơi (giây)
+    var CHU_KY_DOI_VI_TRI = 1000; // mục tiêu tự đổi vị trí sau mỗi 1 giây (ms)
+    var KICH_THUOC = 40;          // đường kính mục tiêu (px), khớp với CSS
+
+    // ===== Phần tử trên trang =====
+    var arena = document.getElementById("arena");
+    var target = document.getElementById("target");
+    var scoreEl = document.getElementById("score");
+    var timeEl = document.getElementById("time");
+    var ketqua = document.getElementById("ketqua");
+    var finalScoreEl = document.getElementById("finalScore");
+    var btnStart = document.getElementById("btnStart");
+
+    // ===== Trạng thái trò chơi =====
+    var score = 0;
+    var timeLeft = THOI_GIAN_CHOI;
+    var dangChoi = false;
+    var timerDemNguoc = null;
+    var timerDoiViTri = null;
+
+    // Đặt mục tiêu ở tọa độ top/left ngẫu nhiên, luôn nằm gọn trong #arena
+    function datViTriNgauNhien() {
+      var maxLeft = arena.clientWidth - KICH_THUOC;
+      var maxTop = arena.clientHeight - KICH_THUOC;
+      target.style.left = Math.floor(Math.random() * (maxLeft + 1)) + "px";
+      target.style.top = Math.floor(Math.random() * (maxTop + 1)) + "px";
+    }
+
+    // Đổi vị trí và khởi động lại bộ đếm 1 giây
+    function doiViTri() {
+      datViTriNgauNhien();
+      clearInterval(timerDoiViTri);
+      timerDoiViTri = setInterval(datViTriNgauNhien, CHU_KY_DOI_VI_TRI);
+    }
+
+    // Bấm "Bắt đầu trò chơi"
+    function batDau() {
+      score = 0;
+      timeLeft = THOI_GIAN_CHOI;
+      dangChoi = true;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      ketqua.style.display = "none";
+      btnStart.disabled = true;
+
+      target.style.display = "block";
+      doiViTri();
+
+      timerDemNguoc = setInterval(function () {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          ketThuc();
+        }
+      }, 1000);
+    }
+
+    // Click trúng mục tiêu: +1 điểm, đổi vị trí ngay lập tức
+    target.addEventListener("click", function () {
+      if (!dangChoi) return;
+      score++;
+      scoreEl.textContent = score;
+      doiViTri();
+    });
+
+    // Hết giờ: dừng mọi bộ đếm, khóa thao tác, hiện tổng điểm
+    function ketThuc() {
+      dangChoi = false;
+      clearInterval(timerDemNguoc);
+      clearInterval(timerDoiViTri);
+      target.style.display = "none";
+      finalScoreEl.textContent = score;
+      ketqua.style.display = "flex";
+      btnStart.disabled = false;
+      btnStart.textContent = "Chơi lại";
+    }
+
+    btnStart.addEventListener("click", batDau);
+  </script>
+</body>
+</html>

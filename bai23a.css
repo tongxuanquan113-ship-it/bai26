@@ -1,0 +1,138 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #f3f6fa;
+  color: #222a35;
+  text-align: center;
+}
+
+main { padding: 24px 16px 40px; }
+h1 { color: #1c75d4; margin: 0 0 16px; }
+
+/* Menu */
+nav { background: #1c75d4; text-align: left; }
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0 16px;
+}
+nav a {
+  display: block;
+  padding: 14px 20px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover,
+nav a.active { background: #155ba6; }
+nav a:focus-visible { outline: 3px solid #ffd166; outline-offset: -3px; }
+
+/* Thông tin: điểm số + thời gian */
+#thongtin {
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+#thongtin span span { color: #1c75d4; }
+
+/* Khung giữ chỗ cho arena (để arena định vị tuyệt đối) */
+#khung {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  margin: 0 auto 16px;
+}
+
+/* Khu vực chơi 600 x 400, định vị tuyệt đối */
+#arena {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 400px;
+  background: linear-gradient(135deg, #1b2a49, #2d4a7c);
+  border: 3px solid #1c75d4;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+/* Mục tiêu hình tròn */
+#target {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff9a8b, #e5383b);
+  border: 3px solid #fff;
+  cursor: pointer;
+  display: none;
+}
+
+/* Bảng kết quả khi hết giờ */
+#ketqua {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 20, 40, 0.8);
+  color: #fff;
+}
+#ketqua h2 { margin: 0 0 8px; font-size: 1.8rem; }
+#ketqua p { margin: 0; font-size: 1.3rem; }
+#ketqua strong { color: #ffd166; font-size: 2.4rem; }
+
+/* Hàng điều khiển bên dưới arena */
+#dieukhien {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+#dieukhien label { font-weight: 600; }
+
+#chonThoiGian {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #9db4d0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #1c75d4;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #155ba6; }
+button:disabled { background: #9db4d0; cursor: not-allowed; }
+button.phu { background: #fff; color: #1c75d4; border: 2px solid #1c75d4; }
+button.phu:hover:not(:disabled) { background: #eaf2fc; }
+button.phu:disabled { background: #f3f6fa; color: #9db4d0; border-color: #c9d6e6; }
+
+button:focus-visible,
+select:focus-visible,
+#target:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+
+/* Thông tin người chơi */
+#thongTinNguoiChoi {
+  margin: 16px 0 0;
+  font-size: 1.2rem;
+}
+#thongTinNguoiChoi strong { color: #1c75d4; }

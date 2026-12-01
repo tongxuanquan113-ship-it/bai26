@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập 26 - Trò chơi phản xạ nâng cấp</title>
+  <link rel="stylesheet" href="bai26.css">
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="trangchu.html">Trang chủ</a></li>
+      <li><a href="bai23.html">Game click 1</a></li>
+      <li><a href="bai23a.html">Game click 2</a></li>
+      <li><a href="bai26.html" class="active">Bài 26</a></li>
+      <li><a href="lienhe.html">Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Kiểm tra tốc độ phản xạ</h1>
+
+    <div id="thongtin">
+      <span>Level: <span id="levelHienTai">1</span> (<span id="tenLevel">chậm</span>)</span>
+      <span>Điểm số: <span id="score">0</span></span>
+      <span>Thời gian: <span id="time">30</span> giây</span>
+    </div>
+    <p id="tienDo">Điểm level: <span id="diemLevel">0</span> / <span id="diemMax">15</span> (cần hơn 2/3 để lên level)</p>
+
+    <div id="khung">
+      <div id="arena">
+        <div id="target" role="button" aria-label="Mục tiêu"></div>
+        <div id="thongBaoLevel" aria-live="polite"></div>
+        <div id="ketqua">
+          <h2>Hết giờ!</h2>
+          <p>Tổng điểm của bạn: <strong id="finalScore">0</strong></p>
+          <p class="nho">Đạt tới Level <span id="finalLevel">1</span></p>
+          <p class="nho" id="ghiChuXepHang"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="dieukhien">
+      <label for="tenNguoiChoi">Tên:</label>
+      <input id="tenNguoiChoi" type="text" maxlength="20" placeholder="Nhập tên người chơi">
+
+      <label for="chonThoiGian">Thời gian chơi:</label>
+      <select id="chonThoiGian">
+        <option value="20">20 giây</option>
+        <option value="30" selected>30 giây</option>
+        <option value="45">45 giây</option>
+        <option value="60">60 giây</option>
+        <option value="90">90 giây</option>
+      </select>
+    </div>
+
+    <div id="dieukhien2">
+      <button id="btnStart" type="button">Bắt đầu trò chơi</button>
+      <button id="btnDoiMau" type="button" class="phu">Đổi màu nền</button>
+      <button id="btnNguoiChoi" type="button" class="phu">Người chơi</button>
+    </div>
+
+    <p id="thongTinNguoiChoi" hidden>Mã sinh viên: <strong>241A290044</strong></p>
+
+    <section id="bangXepHang">
+      <h2>5 người chơi tốt nhất</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Tên</th>
+            <th>Điểm</th>
+            <th>Level</th>
+            <th>Thời gian</th>
+            <th>Ngày chơi</th>
+          </tr>
+        </thead>
+        <tbody id="noiDungBang"></tbody>
+      </table>
+      <button id="btnXoaBang" type="button" class="phu nho-btn">Xóa bảng xếp hạng</button>
+    </section>
+  </main>
+
+  <script src="bai26.js"></script>
+</body>
+</html>

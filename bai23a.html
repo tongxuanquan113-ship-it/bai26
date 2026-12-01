@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập 23a - Trò chơi kiểm tra phản xạ</title>
+  <link rel="stylesheet" href="bai23a.css">
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="trangchu.html">Trang chủ</a></li>
+      <li><a href="bai23.html">Game click 1</a></li>
+      <li><a href="bai23a.html" class="active">Game click 2</a></li>
+      <li><a href="bai26.html">Game click 3</a></li>
+      <li><a href="game.html">Trò chơi</a></li>
+      <li><a href="lienhe.html">Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Kiểm tra tốc độ phản xạ</h1>
+
+    <div id="thongtin">
+      <span>Điểm số: <span id="score">0</span></span>
+      <span>Thời gian: <span id="time">30</span> giây</span>
+    </div>
+
+    <div id="khung">
+      <div id="arena">
+        <div id="target" role="button" aria-label="Mục tiêu"></div>
+        <div id="ketqua">
+          <h2>Hết giờ!</h2>
+          <p>Tổng điểm của bạn: <strong id="finalScore">0</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="dieukhien">
+      <label for="chonThoiGian">Thời gian chơi:</label>
+      <select id="chonThoiGian">
+        <option value="10">10 giây</option>
+        <option value="15">15 giây</option>
+        <option value="20">20 giây</option>
+        <option value="30" selected>30 giây</option>
+        <option value="45">45 giây</option>
+        <option value="60">60 giây</option>
+      </select>
+
+      <button id="btnStart" type="button">Bắt đầu trò chơi</button>
+      <button id="btnDoiMau" type="button" class="phu">Đổi màu nền</button>
+      <button id="btnNguoiChoi" type="button" class="phu">Người chơi</button>
+    </div>
+
+    <p id="thongTinNguoiChoi" hidden>Mã sinh viên: <strong>241A290044</strong></p>
+  </main>
+
+  <script src="bai23a.js"></script>
+</body>
+</html>

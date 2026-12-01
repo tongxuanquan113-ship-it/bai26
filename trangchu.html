@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu bản thân - Tống Xuân Quân</title>
+  <style>
+    :root {
+      --chu: #222a35;
+      --tieu-de: #1c75d4;
+      --menu: #1c75d4;
+      --menu-dam: #155ba6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--chu);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Menu */
+    nav { background: var(--menu); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0 16px;
+    }
+    nav a {
+      display: block;
+      padding: 14px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover,
+    nav a.active { background: var(--menu-dam); }
+    nav a:focus-visible { outline: 3px solid #ffd166; outline-offset: -3px; }
+
+    /* Nội dung */
+    main { padding: 16px 24px 48px; max-width: 610px; margin: 0 auto; }
+    h1 { color: var(--tieu-de); font-size: 2.2rem; margin: 16px 0 24px; }
+    h2 { color: var(--tieu-de); font-size: 1.6rem; margin: 28px 0 14px; }
+    .anh {
+      width: 170px;
+      height: 202px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      flex-shrink: 0;
+      background: #dfe6f0;
+    }
+    .the {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 8px;
+    }
+    .thong-tin {
+      margin: 0;
+      height: 202px;
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      grid-template-rows: repeat(5, 1fr);
+      align-items: center;
+    }
+    .thong-tin dt,
+    .thong-tin dd {
+      margin: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #e3e9f2;
+    }
+    .thong-tin dt { color: var(--tieu-de); font-weight: 600; }
+    .thong-tin dd { font-weight: 500; }
+    .thong-tin dt:nth-last-of-type(1),
+    .thong-tin dd:last-of-type { border-bottom: none; }
+    h2 {
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e3e9f2;
+    }
+    p.doan { margin: 0; line-height: 1.7; }
+    .the-nhan {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .the-nhan li {
+      background: #eaf2fc;
+      color: var(--menu-dam);
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 520px) {
+      .the { flex-direction: column-reverse; gap: 20px; }
+      .thong-tin { width: 100%; grid-template-columns: 110px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="trangchu.html" class="active">Trang chủ</a></li>
+      <li><a href="bai23.html">Game click 1</a></li>
+      <li><a href="bai23a.html">Game click 2</a></li>
+      <li><a href="bai26.html">Game click 3</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Giới thiệu bản thân</h1>
+
+    <h2>Thông tin cá nhân</h2>
+    <div class="the">
+    <dl class="thong-tin">
+      <dt>Họ và tên</dt><dd>Tống Xuân Quân</dd>
+      <dt>Mã số SV</dt><dd>241A290044</dd>
+      <dt>Ngày sinh</dt><dd>18/07/2006</dd>
+      <dt>Ngành học</dt><dd>Công nghệ thông tin</dd>
+      <dt>Trường</dt><dd>Đại học Văn Hiến</dd>
+    </dl>
+    <!-- Đặt ảnh của bạn cùng thư mục với file này và đặt tên là anh.jpg -->
+    <img class="anh" src="avatar.jpg" alt="Ảnh của Tống Xuân Quân"
+         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27170%27 height=%27202%27%3E%3Crect width=%27170%27 height=%27202%27 fill=%27%23dfe6f0%27/%3E%3Ccircle cx=%2785%27 cy=%2775%27 r=%2736%27 fill=%27%239aa8bf%27/%3E%3Cellipse cx=%2785%27 cy=%27170%27 rx=%2760%27 ry=%2747%27 fill=%27%239aa8bf%27/%3E%3C/svg%3E';">
+    </div>
+
+
+    <h2>Mục tiêu học tập</h2>
+    <p class="doan">Tôi mong muốn nâng cao kiến thức về lập trình web và phát triển kỹ năng thiết kế website.</p>
+
+    <h2>Kỹ năng</h2>
+    <ul class="the-nhan">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript cơ bản</li>
+    </ul>
+
+    <h2>Sở thích</h2>
+    <ul class="the-nhan">
+      <li>Đọc sách</li>
+      <li>Nghe nhạc</li>
+      <li>Tìm hiểu công nghệ</li>
+    </ul>
+  </main>
+
+</body>
+</html>
